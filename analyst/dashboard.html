@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Analyst dashboard: overview, provinces and audit tabs -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Election watch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="analyst.css">
+</head>
+<body>
+  <!-- Header: title, view tabs and logout -->
+  <header class="top">
+    <div><h1>Election watch</h1><p>Democracy Land provincial elections 2026</p></div>
+    <nav class="tabs">
+      <a href="#overview">Overview</a><a href="#provinces">Provinces</a><a href="#audit">Audit</a>
+    </nav>
+    <a class="btn" href="analyst_Login.html">Log out</a>
+  </header>
+
+  <main>
+    <p class="status" id="status">Connecting…</p>
+
+    <!-- View 1: national totals -->
+    <section id="overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="card"><h2>Votes per party</h2><div class="chart"><canvas id="chart"></canvas></div></div>
+      <div class="card"><h2>Live ranking</h2><div id="ranking"></div></div>
+    </section>
+
+    <!-- View 2: one card per province -->
+    <section id="provinces" hidden><div class="grid" id="provinceCards"></div></section>
+
+    <!-- View 3: tamper check and event history -->
+    <section id="audit" hidden>
+      <div class="card"><h2>Is the count intact?</h2>
+        <button class="btn primary" id="auditBtn">Audit election</button>
+        <p id="auditResult" role="status"></p></div>
+      <div class="card"><h2>Recent events</h2><ul id="logs"></ul></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../voter/api.js"></script>
+  <script src="analytic_script.js"></script>
+</body>
+</html>

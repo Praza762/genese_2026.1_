@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- Analyst login page: analyst ID and password -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyst login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../voter/styles.css">
+</head>
+<body>
+
+  <!-- The login card -->
+  <main class="login-card">
+    <!-- Role switch: this page is the analyst page, so it links back to the voter page -->
+    <a class="role-switch is-analyst" href="../voter/login.html" data-role="analyst" aria-label="Switch to voter login">
+      <span class="thumb"></span>
+      <span class="opt opt-left">Voter</span>
+      <span class="opt opt-right">Analyst</span>
+    </a>
+
+    <h1>Analyst login</h1>
+    <p class="intro">Sign in to view the results dashboard.</p>
+
+    <!-- Login form, handled by voter/script.js -->
+    <form id="loginForm" href="dashboard.html" novalidate>
+      <label for="identifier">Analyst ID</label>
+      <input id="identifier" name="identifier" type="text" autocomplete="username" placeholder="Enter your 8-character analyst ID" required>
+
+      <label for="password">Password</label>
+      <div class="password-field">
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <button type="button" id="showPassword" aria-label="Show password">Show</button>
+      </div>
+
+      <p class="error" id="formError" role="alert" aria-live="polite"></p>
+      <button class="submit" type="submit">Log in as analyst</button>
+    </form>
+  </main>
+
+  <footer>
+
+  </footer>
+
+  <!-- api.js must load before script.js -->
+  <script src="../voter/api.js"></script>
+  <script src="../voter/script.js"></script>
+</body>
+</html>
